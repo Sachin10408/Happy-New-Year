@@ -1,0 +1,490 @@
+/* styles.css — Command Hub 2027 (Happy-New-Year) */
+
+:root {
+  --bg-warm: #f8f1eb;
+  --accent: #c86d51;
+  --accent-dark: #a65239;
+  --ink: #1e1918;
+  --muted: #6e5f5a;
+  --card-bg: rgba(255, 251, 247, 0.94);
+  --radius-xl: 28px;
+  --shadow-lg: 0 24px 60px rgba(20, 14, 18, 0.22);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(circle at top, #fff6ef, var(--bg-warm));
+  color: var(--ink);
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Global Living Backdrop */
+#stage,
+#living-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* Persistent Creator Watermark */
+.dev-watermark {
+  position: fixed;
+  left: 14px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  z-index: 9999;
+  pointer-events: none;
+  user-select: none;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.84);
+  background: rgba(18, 16, 22, 0.42);
+  backdrop-filter: blur(8px);
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Topbar Controls */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+}
+
+.topbar-left,
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pill-btn {
+  appearance: none;
+  border: 1px solid rgba(30, 25, 24, 0.12);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.pill-btn:active {
+  transform: scale(0.96);
+}
+
+.pill-accent {
+  background: var(--accent);
+  color: #fff;
+  border-color: transparent;
+}
+
+/* Progress Track */
+.progress-track {
+  position: fixed;
+  top: calc(52px + env(safe-area-inset-top));
+  left: 14px;
+  right: 14px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(30, 25, 24, 0.12);
+  z-index: 95;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 10%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), #f59e0b);
+  transition: width 0.35s ease;
+}
+
+/* Deck & Editorial Keepsake Cards */
+.deck {
+  position: relative;
+  z-index: 10;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 78px 16px 64px;
+}
+
+.slide-card {
+  width: min(94vw, 700px);
+  min-height: min(74dvh, 740px);
+  background: var(--card-bg);
+  backdrop-filter: blur(18px);
+  border-radius: var(--radius-xl);
+  padding: 28px 24px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  animation: cardEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.eyebrow {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.slide-title {
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.slide-sub {
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* Primary Buttons & Inputs */
+.text-input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(30, 25, 24, 0.16);
+  background: #fff;
+  font-size: 1rem;
+  color: var(--ink);
+  outline: none;
+}
+
+.text-input:focus {
+  border-color: var(--accent);
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn-primary {
+  appearance: none;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 22px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: var(--accent-dark);
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+.btn-secondary {
+  appearance: none;
+  border: 1px solid rgba(30, 25, 24, 0.16);
+  border-radius: 999px;
+  padding: 12px 20px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+/* Slide 3: Roster Grid (Photo + Name Only) */
+.player-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 12px;
+  max-height: 52dvh;
+  overflow-y: auto;
+  padding: 4px;
+}
+
+.player-tile {
+  position: relative;
+  border: 2px solid transparent;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #1b1716;
+  color: #fff;
+  cursor: pointer;
+  aspect-ratio: 3 / 4;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.player-tile:hover {
+  transform: translateY(-2px);
+}
+
+.player-tile.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(200, 109, 81, 0.28);
+}
+
+.player-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.player-tile-name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 18px 8px 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.84));
+}
+
+/* Slide 4: Moody Iridescent Heart Vault */
+.vault-theme {
+  background:
+    radial-gradient(circle at 20% 18%, rgba(164, 118, 255, 0.34), transparent 55%),
+    radial-gradient(circle at 82% 82%, rgba(255, 138, 186, 0.28), transparent 50%),
+    linear-gradient(145deg, #161124, #261b3d);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.vault-theme .slide-sub,
+.vault-theme .eyebrow {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.vault-hero-img {
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Slide 6: Ride Ken Burns Motion */
+.ride-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  aspect-ratio: 16 / 10;
+  background: #111;
+}
+
+.ride-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: kenBurnsDrive 9s ease-in-out infinite alternate;
+}
+
+@keyframes kenBurnsDrive {
+  from {
+    transform: scale(1) translate3d(-1.5%, 0, 0);
+  }
+  to {
+    transform: scale(1.12) translate3d(1.5%, -1.5%, 0);
+  }
+}
+
+.ride-theme-bmw { background: linear-gradient(160deg, #0d1f33, #183654); color: #fff; }
+.ride-theme-porsche { background: linear-gradient(160deg, #24190d, #3d2a12); color: #fff; }
+.ride-theme-mercedes { background: linear-gradient(160deg, #171a21, #2c3340); color: #fff; }
+.ride-theme-audi { background: linear-gradient(160deg, #291215, #471d22); color: #fff; }
+.ride-theme-rr { background: linear-gradient(160deg, #271524, #42223c); color: #fff; }
+.ride-theme-jet { background: linear-gradient(160deg, #1a1330, #312054); color: #fff; }
+
+.ride-theme-bmw .slide-sub,
+.ride-theme-porsche .slide-sub,
+.ride-theme-mercedes .slide-sub,
+.ride-theme-audi .slide-sub,
+.ride-theme-rr .slide-sub,
+.ride-theme-jet .slide-sub {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Slide 7: Manifestation Artwork */
+.manifest-frame {
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  max-height: 46dvh;
+  background: #121014;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.manifest-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Slide 10: Holographic Foil Stamp Pack */
+.stamp-pack-shell {
+  background:
+    radial-gradient(circle at 50% 10%, rgba(138, 114, 255, 0.35), transparent 60%),
+    linear-gradient(180deg, #12101a, #1c152b);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.stamp-pack-shell .slide-sub {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.foil-pack {
+  position: relative;
+  width: min(82vw, 300px);
+  aspect-ratio: 3 / 4;
+  margin: 0 auto;
+  border-radius: 22px;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  color: #111;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.32s ease;
+}
+
+.foil-pack:active {
+  transform: scale(0.97);
+}
+
+.foil-tear-strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 46px;
+  background: rgba(255, 255, 255, 0.52);
+  border-bottom: 2px dashed rgba(17, 17, 17, 0.35);
+  transition: transform 0.52s cubic-bezier(0.2, 0.9, 0.2, 1), opacity 0.4s ease;
+}
+
+.foil-pack.ripped .foil-tear-strip {
+  transform: translateY(-130%) rotate(-4deg);
+  opacity: 0;
+}
+
+.stamp-card {
+  width: min(88vw, 340px);
+  margin: 0 auto;
+  border-radius: 22px;
+  padding: 24px 20px;
+  border: 2px dashed rgba(255, 255, 255, 0.42);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.38);
+  cursor: pointer;
+}
+
+.stamp-album-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(126px, 1fr));
+  gap: 10px;
+}
+
+.stamp-mini {
+  border-radius: 14px;
+  padding: 12px;
+  border: 1.5px dashed rgba(255, 255, 255, 0.36);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.78rem;
+}
+
+/* VIP Inner Circle & Guest Tiers */
+.vip-gold {
+  border: 1.5px solid rgba(250, 204, 21, 0.8) !important;
+  box-shadow: 0 0 38px rgba(250, 204, 21, 0.26), var(--shadow-lg);
+}
+
+.vip-rose {
+  border: 1.5px solid rgba(244, 114, 182, 0.8) !important;
+  box-shadow: 0 0 38px rgba(244, 114, 182, 0.26), var(--shadow-lg);
+}
+
+/* End Card Daisy Meadow Backdrop */
+.end-card-daisy {
+  background:
+    linear-gradient(rgba(15, 22, 16, 0.42), rgba(15, 22, 16, 0.68)),
+    url('./images/credits/15662.jpg') center / cover no-repeat;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.26);
+}
+
+.end-card-daisy .slide-sub,
+.end-card-daisy .eyebrow {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.credits-portrait {
+  width: 150px;
+  height: 190px;
+  border-radius: 20px;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.36);
+}
